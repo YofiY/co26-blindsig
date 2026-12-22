@@ -20,7 +20,7 @@ of its code is copied here.
 | 3. Integer Gaussian sampler | done |
 | 4. Gadget sampler | done |
 | 5. Ring Gaussians with a covariance (SampleFz) | done |
-| 6. Perturbation sampler and TSampler |  |
+| 6. Perturbation sampler and TSampler | done |
 | 7. Standard-model signature |  |
 | 8. Blind signature with a relation-check backend (no zero knowledge) |  |
 | 9. The arguments π1 and π2 with LNP22, through [Jali](https://github.com/YofiY/jali) |  |
@@ -36,7 +36,8 @@ of its code is copied here.
 - `crates/sampler`: a SHAKE256 randomness stream; discrete Gaussians over the integers with any
   centre and width (Karney's algorithm, in `f64`); the gadget sampler of Algorithm 3.2 (steps 3
   to 13); the fields ℝ[X]/(X^m + 1) in the Fourier domain and SampleFz, Gaussians over the ring
-  with a covariance in the field.
+  with a covariance in the field; the perturbation sampler (Algorithm 3.3) and TSampler
+  (Algorithm 3.2).
 
 ## Notes on the paper
 
