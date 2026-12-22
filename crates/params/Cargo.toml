@@ -1,0 +1,10 @@
+[package]
+name = "co26-params"
+description = "Parameter sets of the CO26 signature and blind signature (Tables C.1, C.4, C.5)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]

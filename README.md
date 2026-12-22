@@ -10,3 +10,33 @@ to protect anything.
 The code is written from the paper. The authors' C implementation of the sampler and of the
 standard-model signature (GPL-3) is used only as a reference to compare against in tests; none
 of its code is copied here.
+
+## Status
+
+| Step | State |
+| --- | --- |
+| 1. Parameter sets (Tables C.1, C.4, C.5) | done |
+| 2. Ring arithmetic |  |
+| 3. Integer Gaussian sampler |  |
+| 4. Gadget sampler |  |
+| 5. Perturbation sampler and TSampler |  |
+| 6. Standard-model signature |  |
+| 7. Blind signature with a relation-check backend (no zero knowledge) |  |
+| 8. The arguments π1 and π2 with LNP22, through [Jali](https://github.com/YofiY/jali) |  |
+| 9. Benchmarks and per-step timers |  |
+
+## Crates
+
+- `crates/params`: the integer choices of each parameter set, and the widths and bounds derived
+  from them with the formulas of Algorithms 4.1 and B.1. The tests compare them with the tables.
+
+## Notes on the paper
+
+- Table C.4 does not state its tailcut probability. Its four bounds B_{1,1}, B_{1,2}, B_2, B_3
+  are reproduced to the printed digits with p = 2^-131 in Lemma 2.9 (Table C.1 uses 2^-20).
+
+## Tests
+
+```sh
+cargo test --workspace
+```
