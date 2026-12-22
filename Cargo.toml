@@ -10,6 +10,8 @@ license = "MIT"
 repository = "https://github.com/YofiY/co26-blindsig"
 
 [workspace.dependencies]
+co26-params = { path = "crates/params" }
+co26-ring = { path = "crates/ring" }
 # Jali, an LNP22 prover, pinned to a commit of the fork: a test oracle for the ring arithmetic.
 jali = { git = "https://github.com/YofiY/jali", rev = "bf517191a1219cb3bc4ca2d3be0aeb4986ebafde", default-features = false }
 

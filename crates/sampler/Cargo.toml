@@ -8,5 +8,9 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+co26-ring = { workspace = true }
 sha3 = "0.10"
 getrandom = "0.3"
+
+[dev-dependencies]
+co26-params = { workspace = true }

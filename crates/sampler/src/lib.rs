@@ -6,8 +6,10 @@
 //! The samplers compute in `f64`. They are neither exact nor constant time; see the notes of
 //! each function for what they approximate.
 
+pub mod gadget;
 pub mod rng;
 pub mod sample_z;
 
+pub use gadget::{GadgetParams, gadget_sample};
 pub use rng::{Rng, Xof};
 pub use sample_z::sample_z;
