@@ -75,6 +75,8 @@ dependencies = [
 name = "co26-sampler"
 version = "0.1.0"
 dependencies = [
+ "co26-params",
+ "co26-ring",
  "getrandom",
  "sha3",
 ]
