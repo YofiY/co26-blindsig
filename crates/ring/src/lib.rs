@@ -8,7 +8,10 @@
 //! is), and reduced afterwards with [`Poly::centred`].
 
 mod inverse;
+mod matrix;
 mod ntt;
+
+pub use matrix::{Matrix, vector};
 
 /// The ring degree n.
 pub const N: usize = 256;

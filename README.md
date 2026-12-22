@@ -31,7 +31,8 @@ of its code is copied here.
 - `crates/params`: the integer choices of each parameter set, and the widths and bounds derived
   from them with the formulas of Algorithms 4.1 and B.1. The tests compare them with the tables.
 - `crates/ring`: integer polynomials modulo X^256 + 1, exact products through one NTT modulo a
-  61-bit prime, reduction modulo q, conjugation, norms, inversion modulo a small prime.
+  61-bit prime, reduction modulo q, conjugation, norms, inversion modulo a small prime; vectors
+  and matrices over the ring.
 - `crates/sampler`: a SHAKE256 randomness stream; discrete Gaussians over the integers with any
   centre and width (Karney's algorithm, in `f64`); the gadget sampler of Algorithm 3.2 (steps 3
   to 13); the fields ℝ[X]/(X^m + 1) in the Fourier domain and SampleFz, Gaussians over the ring
