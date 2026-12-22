@@ -1,0 +1,12 @@
+[package]
+name = "co26-sampler"
+description = "Gaussian samplers of the CO26 schemes: integers, gadget lattices, TSampler"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+sha3 = "0.10"
+getrandom = "0.3"
