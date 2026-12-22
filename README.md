@@ -16,7 +16,7 @@ of its code is copied here.
 | Step | State |
 | --- | --- |
 | 1. Parameter sets (Tables C.1, C.4, C.5) | done |
-| 2. Ring arithmetic |  |
+| 2. Ring arithmetic | done |
 | 3. Integer Gaussian sampler |  |
 | 4. Gadget sampler |  |
 | 5. Perturbation sampler and TSampler |  |
@@ -29,6 +29,8 @@ of its code is copied here.
 
 - `crates/params`: the integer choices of each parameter set, and the widths and bounds derived
   from them with the formulas of Algorithms 4.1 and B.1. The tests compare them with the tables.
+- `crates/ring`: integer polynomials modulo X^256 + 1, exact products through one NTT modulo a
+  61-bit prime, reduction modulo q, conjugation, norms, inversion modulo a small prime.
 
 ## Notes on the paper
 
