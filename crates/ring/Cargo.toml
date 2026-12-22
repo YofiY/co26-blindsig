@@ -1,0 +1,13 @@
+[package]
+name = "co26-ring"
+description = "Arithmetic in Z_q[X]/(X^256+1) for the CO26 schemes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+jali = { workspace = true }
