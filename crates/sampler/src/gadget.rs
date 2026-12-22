@@ -70,6 +70,20 @@ pub fn gadget_sample(
     (z_l, z_h)
 }
 
+/// G x for the gadget matrix G = [1 | b | … | b^{k−1}] ⊗ I_d and x in R^{dk}: coordinate i is
+/// Σ_j b^j x_{i + j·d}.
+pub fn gadget_product(base: i64, x: &[Poly], d: usize) -> Vec<Poly> {
+    assert!(x.len().is_multiple_of(d));
+    let digits = x.len() / d;
+    (0..d)
+        .map(|i| {
+            (0..digits)
+                .rev()
+                .fold(Poly::zero(), |sum, j| sum.scale(base).add(&x[i + j * d]))
+        })
+        .collect()
+}
+
 /// G_L z_L + q_L · t · G_H z_H over the integers, the left side of the gadget equation.
 pub fn gadget_image(
     p: &GadgetParams,
@@ -79,18 +93,10 @@ pub fn gadget_image(
     d: usize,
 ) -> Vec<Poly> {
     let q_l = p.b_l.pow(p.k_l as u32);
+    let low = gadget_product(p.b_l, z_l, d);
+    let high = gadget_product(p.b_h, z_h, d);
     (0..d)
-        .map(|i| {
-            let mut low = Poly::zero();
-            let mut high = Poly::zero();
-            for j in (0..p.k_l).rev() {
-                low = low.scale(p.b_l).add(&z_l[i + j * d]);
-            }
-            for j in (0..p.k_h).rev() {
-                high = high.scale(p.b_h).add(&z_h[i + j * d]);
-            }
-            low.add(&tag.mul(&high).scale(q_l))
-        })
+        .map(|i| low[i].add(&tag.mul(&high[i]).scale(q_l)))
         .collect()
 }
 
@@ -98,30 +104,13 @@ pub fn gadget_image(
 mod tests {
     use super::*;
     use crate::Xof;
+    use crate::distributions::uniform_poly;
+    use crate::test_utils::{random_tag, tsampler_params};
     use co26_params::{SigParams, TABLE_C1, TABLE_C4};
     use co26_ring::N;
 
-    fn params(p: &SigParams) -> GadgetParams {
-        GadgetParams {
-            b_l: p.b_l as i64,
-            k_l: p.k_l,
-            s_l: p.s_l(),
-            b_h: p.b_h as i64,
-            k_h: p.k_h,
-            s_h: p.s_h(),
-        }
-    }
-
-    fn tag(rng: &mut Xof, weight: usize) -> Poly {
-        let mut t = Poly::zero();
-        while t.binary_weight() != Some(weight) {
-            t.0[rng.below(N as u64) as usize] = 1;
-        }
-        t
-    }
-
-    fn uniform(rng: &mut Xof, q: i64) -> Poly {
-        Poly::from_fn(|_| rng.below(q as u64) as i64)
+    fn params(sig: &SigParams) -> GadgetParams {
+        tsampler_params(sig).gadget
     }
 
     #[test]
@@ -145,9 +134,9 @@ mod tests {
             let q = sig.q() as i64;
             let mut rng = Xof::new(b"gadget", &[set as u8]);
             for _ in 0..4 {
-                let t = tag(&mut rng, sig.w);
+                let t = random_tag(&mut rng, sig.w);
                 let t_inv = t.inverse_mod_prime(p.b_h).unwrap();
-                let w: Vec<Poly> = (0..sig.d).map(|_| uniform(&mut rng, q)).collect();
+                let w: Vec<Poly> = (0..sig.d).map(|_| uniform_poly(&mut rng, q)).collect();
                 let (z_l, z_h) = gadget_sample(&mut rng, &p, &w, &t, &t_inv);
                 assert_eq!((z_l.len(), z_h.len()), (sig.d * sig.k_l, sig.d * sig.k_h));
                 let image = gadget_image(&p, &z_l, &z_h, &t, sig.d);
@@ -173,11 +162,11 @@ mod tests {
         let p = params(&sig);
         let q = sig.q() as i64;
         let mut rng = Xof::new(b"gadget-widths", b"");
-        let t = tag(&mut rng, sig.w);
+        let t = random_tag(&mut rng, sig.w);
         let t_inv = t.inverse_mod_prime(p.b_h).unwrap();
         let (mut low, mut high, mut count) = (0.0, 0.0, 0usize);
         for _ in 0..8 {
-            let w: Vec<Poly> = (0..sig.d).map(|_| uniform(&mut rng, q)).collect();
+            let w: Vec<Poly> = (0..sig.d).map(|_| uniform_poly(&mut rng, q)).collect();
             let (z_l, z_h) = gadget_sample(&mut rng, &p, &w, &t, &t_inv);
             low += z_l.iter().map(|z| z.norm_squared() as f64).sum::<f64>();
             high += z_h.iter().map(|z| z.norm_squared() as f64).sum::<f64>();
@@ -197,7 +186,7 @@ mod tests {
         let sig = TABLE_C4;
         let p = params(&sig);
         let mut rng = Xof::new(b"kernel", b"");
-        let t = tag(&mut rng, sig.w);
+        let t = random_tag(&mut rng, sig.w);
         let t_inv = t.inverse_mod_prime(p.b_h).unwrap();
         let w = vec![Poly::zero(); sig.d];
         let (z_l, z_h) = gadget_sample(&mut rng, &p, &w, &t, &t_inv);
